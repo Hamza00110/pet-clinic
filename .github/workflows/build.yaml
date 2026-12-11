@@ -19,5 +19,16 @@ jobs:
 
       - name: Compile, build and push
         run: |
+          # Projekt mit Maven kompilieren und als JAR-Datei verpacken
           mvn clean package
+
+          # Bei der GitHub Container Registry (ghcr.io) mit dem Token aus den Secrets einloggen
+          echo "${{ env.GHCR.TOKEN }}" | docker login ghcr.io -u Hamza01100  
+
+          # Docker-Image aus dem Dockerfile bauen und nach dem vorgegebenen Schema taggen
+          docker build -t ghcr.io/hamza00110/petclicnic:latest .
+
+          # Das gebaute Docker-Image in die GitHub Container Registry hochladen (pushen)
+          docker push ghcr.io/hamza00110/petclicnic:latest
+
           
